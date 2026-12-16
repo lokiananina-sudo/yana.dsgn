@@ -2265,3 +2265,77 @@ body.shop-page { background-color: transparent !important; }
         margin-top: 40px !important;
     }
 }
+/* 1. Стрелка = размер плашки тега */
+@media (max-width: 768px) {
+    .archive-arrow,
+    .archive-strip .archive-arrow {
+        width: 22px !important;
+        height: 22px !important;
+        bottom: 0 !important;
+        right: 0 !important;
+        background-size: 12px !important;
+    }
+
+    /* 2. В архиве плашки только у одной карточки (первой .active) */
+    .archive-card.active ~ .archive-card.active .archive-card-title,
+    .archive-card.active ~ .archive-card.active .archive-card-tags,
+    .archive-strip .archive-card.active ~ .archive-card.active .archive-card-title,
+    .archive-strip .archive-card.active ~ .archive-card.active .archive-card-tags {
+        opacity: 0 !important;
+        transform: translateY(10px) !important;
+    }
+}
+/* Стрелка = размер плашки тега, видна только при active */
+@media (max-width: 768px) {
+    .archive-card .archive-arrow,
+    .archive-strip .archive-card .archive-arrow {
+        width: 22px !important;
+        height: 22px !important;
+        background-size: 12px !important;
+        bottom: 0 !important;
+        right: 0 !important;
+        opacity: 0 !important;
+        transform: none !important;
+        transition: opacity 0.3s ease !important;
+    }
+    .archive-card.active .archive-arrow,
+    .archive-strip .archive-card.active .archive-arrow {
+        opacity: 1 !important;
+    }
+}
+/* Стрелка = высота плашки тега */
+@media (max-width: 768px) {
+    .archive-card .archive-arrow,
+    .archive-strip .archive-card .archive-arrow {
+        width: 24px !important;
+        height: 24px !important;
+        background-size: 13px !important;
+        bottom: 0 !important;
+        right: 0 !important;
+        opacity: 0 !important;
+        transform: none !important;
+        transition: opacity 0.3s ease !important;
+    }
+    .archive-card.active .archive-arrow,
+    .archive-strip .archive-card.active .archive-arrow {
+        opacity: 1 !important;
+    }
+}
+/* Стрелка = высота плашки тега */
+@media (max-width: 768px) {
+    .archive-card .archive-arrow,
+    .archive-strip .archive-card .archive-arrow {
+        width: 20px !important;
+        height: 20px !important;
+        background-size: 11px !important;
+        bottom: 0 !important;
+        right: 0 !important;
+        opacity: 0 !important;
+        transform: none !important;
+        transition: opacity 0.3s ease !important;
+    }
+    .archive-card.active .archive-arrow,
+    .archive-strip .archive-card.active .archive-arrow {
+        opacity: 1 !important;
+    }
+}
