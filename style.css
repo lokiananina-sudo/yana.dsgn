@@ -2352,36 +2352,67 @@ body.shop-page { background-color: transparent !important; }
 }
 
 /* ========================================
-   SMALL SCREENS (SE и меньше): ОВАЛ СЖИМАЕТСЯ ЦЕЛИКОМ
+   SMALL SCREENS (SE и меньше): ВСЁ СЖИМАЕТСЯ
    ======================================== */
 @media (max-width: 400px) {
 
-    /* весь овал уменьшается как единое целое (карточки + разлёт) */
+    /* овал сжимается сильнее */
     body.home-page .oval-carousel {
-        height: 250px !important;
-        transform: scale(0.82) !important;
+        height: 220px !important;
+        transform: scale(0.72) !important;
         transform-origin: center center !important;
-        margin: 6px 0 10px !important;
+        margin: 0 0 6px !important;
     }
 
-    /* текст, ава, кнопка — компактнее, чтобы всё влезло */
+    /* аватар меньше */
     body.home-page .home-avatar,
     body.home-page .home-avatar img {
-        width: 40px !important;
-        height: 40px !important;
+        width: 36px !important;
+        height: 36px !important;
+        margin-bottom: 10px !important;
     }
+
+    /* приветствие меньше */
     body.home-page .intro-greeting {
-        font-size: 1.15rem !important;
+        font-size: 1.05rem !important;
+        margin-bottom: 6px !important;
     }
+
+    /* текст меньше */
     body.home-page .intro-text {
-        font-size: 0.92rem !important;
+        font-size: 0.85rem !important;
         line-height: 1.3 !important;
+        margin-bottom: 10px !important;
     }
+
+    /* кнопка меньше */
     body.home-page .intro-cta-button {
-        padding: 9px 16px !important;
-        font-size: 0.82rem !important;
+        padding: 8px 14px !important;
+        font-size: 0.78rem !important;
+        margin-top: 8px !important;
     }
-    body.home-page .intro-block {
-        margin-top: 10px !important;
+
+    /* архив — ленты меньше */
+    body.archive-page .archive-strip .archive-card {
+        width: 110px !important;
+    }
+    body.archive-page .archive-card-title,
+    body.archive-page .archive-strip .archive-card-title {
+        font-size: 0.5rem !important;
+        padding: 2px 5px !important;
+    }
+    body.archive-page .archive-card-tags,
+    body.archive-page .archive-strip .archive-card-tags {
+        font-size: 0.45rem !important;
+        padding: 2px 5px !important;
+    }
+    body.archive-page .archive-arrow,
+    body.archive-page .archive-strip .archive-arrow {
+        width: 14px !important;
+        height: 14px !important;
+        background-size: 8px !important;
+    }
+    body.archive-page .archive-strips {
+        gap: 6px !important;
     }
 }
