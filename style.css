@@ -2429,3 +2429,20 @@ body.archive-page {
         line-height: 1.2 !important;
     }
 }
+
+/* ========================================
+   MOBILE: FIX FOOTER OVERLAP
+   ======================================== */
+@media (max-width: 768px) {
+    body.home-page .landing-container {
+        padding-bottom: 180px !important; /* было 110px, увеличиваем запас */
+    }
+    
+    body.home-page .intro-cta-button {
+        margin-bottom: 20px !important; /* отступ от кнопки до футера */
+    }
+    
+    body.home-page .main-footer {
+        padding: 16px 20px calc(16px + env(safe-area-inset-bottom)) !important;
+    }
+}
