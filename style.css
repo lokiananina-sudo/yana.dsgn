@@ -2181,7 +2181,7 @@ body.shop-page { background-color: transparent !important; }
 }
 
 /* ========================================
-   НАЗВАНИЕ В БЕЛОЙ ПЛАШКЕ СВЕРХУ, ТЕГ В СИНЕЙ СНИЗУ
+   CARD TITLE BADGE
    ======================================== */
 .work-card-title, .work-stack-card .work-card-title,
 .archive-card-title, .archive-strip .archive-card-title {
@@ -2197,26 +2197,30 @@ body.shop-page { background-color: transparent !important; }
     max-width: 90% !important;
     box-sizing: border-box !important;
 }
-/* Прижимаем плашки к краям карточки */
+
+/* OVERLAY PADDING — EDGE */
 .work-card-overlay, .archive-card-overlay,
 .work-stack-card .work-card-overlay,
 .archive-strip .archive-card-overlay {
     padding: 6px 8px !important;
 }
-/* Убираем отступы у оверлея — плашки вплотную к краям */
+
+/* OVERLAY PADDING — ZERO */
 .work-card-overlay,
 .archive-card-overlay,
 .work-stack-card .work-card-overlay,
 .archive-strip .archive-card-overlay {
     padding: 0 !important;
 }
-/* Мобилка: лёгкий горизонтальный свайп работ */
+
+/* WORKS SWIPE AXIS */
 @media (max-width: 768px) {
     .works-stack-container {
         touch-action: pan-x !important;
     }
 }
-/* 1. Стрелка = размер плашки тега, выровнена по низу */
+
+/* ARROW + TITLE SIZE — MOBILE */
 @media (max-width: 768px) {
     .archive-arrow,
     .archive-strip .archive-arrow,
@@ -2229,20 +2233,21 @@ body.shop-page { background-color: transparent !important; }
         background-size: 12px !important;
     }
 
-    /* 2. Текст в плашках названий чуть крупнее */
     .work-card-title, .work-stack-card .work-card-title,
     .archive-card-title, .archive-strip .archive-card-title {
         font-size: 0.82rem !important;
         padding: 5px 12px !important;
     }
 }
-/* Лёгкий свайп: мгновенное следование за пальцем */
+
+/* NO TRANSITION WHILE DRAGGING */
 @media (max-width: 768px) {
     .works-stack-container.is-dragging .works-stack {
         transition: none !important;
     }
 }
-/* Проекты мобилка: заголовок не лезет за экран + много воздуха */
+
+/* PROJECT PAGE — MOBILE */
 @media (max-width: 768px) {
     .project-container {
         overflow-x: hidden;
@@ -2265,7 +2270,8 @@ body.shop-page { background-color: transparent !important; }
         margin-top: 40px !important;
     }
 }
-/* 1. Стрелка = размер плашки тега */
+
+/* ARROW + SINGLE ACTIVE BADGE */
 @media (max-width: 768px) {
     .archive-arrow,
     .archive-strip .archive-arrow {
@@ -2276,7 +2282,6 @@ body.shop-page { background-color: transparent !important; }
         background-size: 12px !important;
     }
 
-    /* 2. В архиве плашки только у одной карточки (первой .active) */
     .archive-card.active ~ .archive-card.active .archive-card-title,
     .archive-card.active ~ .archive-card.active .archive-card-tags,
     .archive-strip .archive-card.active ~ .archive-card.active .archive-card-title,
@@ -2285,7 +2290,8 @@ body.shop-page { background-color: transparent !important; }
         transform: translateY(10px) !important;
     }
 }
-/* Стрелка = размер плашки тега, видна только при active */
+
+/* ARROW — ACTIVE ONLY */
 @media (max-width: 768px) {
     .archive-card .archive-arrow,
     .archive-strip .archive-card .archive-arrow {
@@ -2303,7 +2309,8 @@ body.shop-page { background-color: transparent !important; }
         opacity: 1 !important;
     }
 }
-/* Стрелка = высота плашки тега */
+
+/* ARROW SIZE — V2 */
 @media (max-width: 768px) {
     .archive-card .archive-arrow,
     .archive-strip .archive-card .archive-arrow {
@@ -2321,7 +2328,8 @@ body.shop-page { background-color: transparent !important; }
         opacity: 1 !important;
     }
 }
-/* Стрелка = высота плашки тега */
+
+/* ARROW SIZE — FINAL */
 @media (max-width: 768px) {
     .archive-card .archive-arrow,
     .archive-strip .archive-card .archive-arrow {

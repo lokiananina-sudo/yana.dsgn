@@ -1,6 +1,4 @@
-// ==========================================
-// 0. ГЛОБАЛЬНАЯ ФУНКЦИЯ ОТКРЫТИЯ ФОРМЫ
-// ==========================================
+
 function openContactForm() {
     const modal = document.getElementById('contactModal');
     if (modal) {
@@ -10,14 +8,10 @@ function openContactForm() {
     }
 }
 
-// ==========================================
-// 0.1. ЗАПРЕТ ВОССТАНОВЛЕНИЯ ПОЗИЦИИ СКРОЛЛА
-// ==========================================
+
 history.scrollRestoration = 'manual';
 
-// ==========================================
-// 0.5. НАЗВАНИЕ ПРОЕКТА В ПОТОКЕ (МОБИЛКА)
-// ==========================================
+
 (function() {
     if (window.innerWidth > 768) return;
     
@@ -39,14 +33,10 @@ history.scrollRestoration = 'manual';
     heroText.insertBefore(titleClone, heroText.firstChild);
 })();
 
-// ==========================================
-// ГЛОБАЛЬНЫЕ ПЕРЕМЕННЫЕ
-// ==========================================
+
 const isTouchDevice = window.matchMedia('(pointer: coarse)').matches;
 
-// ==========================================
-// 1. ФОНОВЫЙ ОРБ
-// ==========================================
+
 if (!isTouchDevice) {
     const orb = document.querySelector('.background-orb');
     if (orb) {
@@ -58,9 +48,7 @@ if (!isTouchDevice) {
     }
 }
 
-// ==========================================
-// 2. ПЕРЕКЛЮЧАТЕЛЬ ЯЗЫКА
-// ==========================================
+
 (function() {
     const langSwitcher = document.getElementById('langSwitcher');
     if (!langSwitcher) return;
@@ -91,9 +79,7 @@ if (!isTouchDevice) {
     langSwitcher.addEventListener('click', () => applyLanguage(currentLang === 'en' ? 'ru' : 'en'));
 })();
 
-// ==========================================
-// 3. УНИВЕРСАЛЬНАЯ ОВАЛЬНАЯ КАРУСЕЛЬ
-// ==========================================
+
 function getResponsiveRadii(scale = 1) {
     const w = window.innerWidth;
     let radiusX, radiusY;
@@ -162,9 +148,7 @@ function initOvalCarousel(carouselId, options = {}) {
 
 initOvalCarousel('ovalCarousel', { touchSensitivity: 0.012 });
 
-// ==========================================
-// 4. КАСТОМНЫЙ КУРСОР
-// ==========================================
+
 if (window.matchMedia('(pointer: fine)').matches) {
     const customCursor = document.getElementById('customCursor');
     if (customCursor) {
@@ -189,13 +173,7 @@ if (window.matchMedia('(pointer: fine)').matches) {
     }
 }
 
-// ==========================================
-// 5. АНИМАЦИЯ СИНЕГО ФОНА (INFO)
-// ==========================================
 
-// ==========================================
-// 6. КАРУСЕЛЬ INFO + ПЕРЕКЛЮЧЕНИЕ HTML-ФОТО
-// ==========================================
 (function() {
     if (window.innerWidth <= 768) return;
     
@@ -257,9 +235,7 @@ if (window.matchMedia('(pointer: fine)').matches) {
     });
 })();
 
-// ==========================================
-// 7.5. АРХИВНЫЕ ЛЕНТЫ — JS АНИМАЦИЯ (ДЕСКТОП)
-// ==========================================
+
 (function() {
     if (window.innerWidth <= 768) return;
     
@@ -360,15 +336,13 @@ if (window.matchMedia('(pointer: fine)').matches) {
     });
 })();
 
-// ==========================================
-// 8. ГОРИЗОНТАЛЬНАЯ СТОПКА РАБОТ (МЫШЬ + ТАЧ + DRAG)
-// ==========================================
+
 (function() {
     const stack = document.getElementById('worksStack');
     if (!stack) return;
 
-    let current = 0, target = 0;
-    const SMOOTH = 0.08;
+let current = 0, target = 0;
+const SMOOTH = 0.08;
     let activeIndex = -1;
 
     let isDragging = false;
@@ -423,7 +397,7 @@ if (window.matchMedia('(pointer: fine)').matches) {
         let delta = e.deltaY;
         if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) delta = e.deltaX;
         if (e.deltaMode === 0 && Math.abs(delta) < 50) delta *= 2.5;
-        target = clamp(target - delta * 1.2);
+target = clamp(target - delta * 2.0);
     }, { passive: true });
 
     stack.addEventListener('mousedown', (e) => {
@@ -460,7 +434,7 @@ if (window.matchMedia('(pointer: fine)').matches) {
     stack.addEventListener('touchmove', (e) => {
         if (lastX === null) return;
         const dx = e.touches[0].clientX - lastX;
-        target = clamp(target + dx * 1.2);
+target = clamp(target + dx * 2.0);
         lastX = e.touches[0].clientX;
     }, { passive: true });
     stack.addEventListener('touchend', () => { lastX = null; }, { passive: true });
@@ -476,9 +450,7 @@ if (window.matchMedia('(pointer: fine)').matches) {
     })();
 })();
 
-// ==========================================
-// 9. МОБИЛЬНЫЕ БЕСКОНЕЧНЫЕ ЛЕНТЫ
-// ==========================================
+
 (function() {
     if (window.innerWidth > 768) return;
     const strips = document.querySelectorAll('.archive-strip');
@@ -563,9 +535,7 @@ if (window.matchMedia('(pointer: fine)').matches) {
     });
 })();
 
-// ==========================================
-// 10. МОБИЛЬНЫЙ ТАП НА КАРТОЧКАХ АРХИВА
-// ==========================================
+
 (function() {
     if (window.innerWidth > 768) return;
     const strips = document.querySelectorAll('.archive-strip');
@@ -601,18 +571,14 @@ if (window.matchMedia('(pointer: fine)').matches) {
     });
 })();
 
-// ==========================================
-// 12. БЕСШОВНЫЕ ЛЕНТЫ АРХИВА (АВТО-ДУБЛЬ)
-// ==========================================
+
 (function() {
     const tracks = document.querySelectorAll('.archive-track');
     if (!tracks.length) return;
     tracks.forEach(track => { track.innerHTML += track.innerHTML; });
 })();
 
-// ==========================================
-// 14. КАТЕГОРИИ — КАРТОЧКИ (TAP НА МОБИЛКЕ)
-// ==========================================
+
 (function() {
     const cards = document.querySelectorAll('.category-card');
     if (!cards.length) return;
@@ -633,9 +599,7 @@ if (window.matchMedia('(pointer: fine)').matches) {
     });
 })();
 
-// ==========================================
-// 16. МОДАЛЬНОЕ ОКНО ФОРМЫ КОНТАКТА
-// ==========================================
+
 (function() {
     const modal = document.getElementById('contactModal');
     if (!modal) return;
@@ -762,9 +726,7 @@ if (window.matchMedia('(pointer: fine)').matches) {
     }
 })();
 
-/* ========================================
-   WORKS MOBILE: чисто до первого свайпа
-   ======================================== */
+
 (function(){
     if (window.innerWidth > 768) return;
     if (!document.body.classList.contains('works-page')) return;
@@ -784,7 +746,7 @@ if (window.matchMedia('(pointer: fine)').matches) {
     stack.addEventListener('touchstart', onFirstInteraction, {once: true, passive: true});
     stack.addEventListener('pointerdown', onFirstInteraction, {once: true});
 })();
-/* Drag-класс для лёгкого свайпа работ на мобилке */
+
 (function(){
     const stack = document.querySelector('.works-stack-container');
     if (!stack) return;
