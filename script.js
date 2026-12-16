@@ -784,3 +784,11 @@ if (window.matchMedia('(pointer: fine)').matches) {
     stack.addEventListener('touchstart', onFirstInteraction, {once: true, passive: true});
     stack.addEventListener('pointerdown', onFirstInteraction, {once: true});
 })();
+/* Drag-класс для лёгкого свайпа работ на мобилке */
+(function(){
+    const stack = document.querySelector('.works-stack-container');
+    if (!stack) return;
+    stack.addEventListener('touchstart', () => stack.classList.add('is-dragging'), {passive:true});
+    stack.addEventListener('touchend',   () => stack.classList.remove('is-dragging'));
+    stack.addEventListener('touchcancel',() => stack.classList.remove('is-dragging'));
+})();
