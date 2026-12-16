@@ -2125,294 +2125,51 @@ body.shop-page { background-color: transparent !important; }
 }
 
 /* ========================================
-   MOBILE: SPACING BETWEEN DESCRIPTION AND TASK/RESULT
+   ADAPTIVE HEIGHT: на XR = эталон, ниже = всё уменьшается
    ======================================== */
 @media (max-width: 768px) {
-    .description-columns {
-        margin-top: 40px !important;
-    }
-}
-
-/* ========================================
-   WORKS: TAG IN BOTTOM-LEFT CORNER
-   ======================================== */
-@media (min-width: 769px) {
-    .work-card .work-card-tags,
-    .work-stack-card .work-card-tags {
-        position: absolute !important;
-        left: 0 !important;
-        bottom: 0 !important;
-        transform: translateY(10px) !important;
-        opacity: 0;
-        transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.4s cubic-bezier(0.16, 1, 0.3, 1) !important;
-        border-radius: 0 !important;
-    }
-    .work-card:hover .work-card-tags,
-    .work-stack-card:hover .work-card-tags {
-        transform: translateY(0) !important;
-        opacity: 1 !important;
-    }
-}
-
-@media (max-width: 768px) {
-    .work-card .work-card-tags,
-    .work-stack-card .work-card-tags {
-        position: absolute !important;
-        left: 0 !important;
-        bottom: 0 !important;
-        transform: translateY(10px) !important;
-        opacity: 0;
-        transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.4s cubic-bezier(0.16, 1, 0.3, 1) !important;
-        border-radius: 0 !important;
-    }
-    .work-stack-card.active .work-card-tags {
-        transform: translateY(0) !important;
-        opacity: 1 !important;
-    }
-}
-
-/* ========================================
-   ARCHIVE AND WORKS: TITLE ON BLUE BADGE (TOP-LEFT)
-   ======================================== */
-@media (min-width: 769px) {
-    .archive-card-title,
-    .archive-strip .archive-card-title,
-    .work-card-title,
-    .work-stack-card .work-card-title {
-        position: absolute !important;
-        top: 0 !important;
-        left: 0 !important;
-        right: 0 !important;
-        bottom: auto !important;
-        background: #fff !important;
-        color: rgb(37, 30, 240) !important;
-        padding: 4px 12px !important;
-        border-radius: 0 !important;
-        font-size: 0.75rem !important;
-        font-weight: 600 !important;
-        text-transform: uppercase !important;
-        letter-spacing: 0.06em !important;
-        line-height: 1.3 !important;
-        transform: translateY(-10px) !important;
-        opacity: 0;
-        transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.4s cubic-bezier(0.16, 1, 0.3, 1) !important;
-        white-space: normal !important;
-        word-wrap: break-word !important;
-        overflow-wrap: break-word !important;
-        max-width: 100% !important;
-        width: 100% !important;
-        box-sizing: border-box !important;
-    }
-
-    .archive-card:hover .archive-card-title,
-    .archive-strip .archive-card:hover .archive-card-title,
-    .work-card:hover .work-card-title,
-    .work-stack-card:hover .work-card-title {
-        transform: translateY(0) !important;
-        opacity: 1 !important;
-    }
-}
-
-@media (max-width: 768px) {
-    .archive-card-title,
-    .archive-strip .archive-card-title,
-    .work-card-title,
-    .work-stack-card .work-card-title {
-        position: absolute !important;
-        top: 0 !important;
-        left: 0 !important;
-        right: 0 !important;
-        bottom: auto !important;
-        background: #fff !important;
-        color: rgb(37, 30, 240) !important;
-        padding: 3px 10px !important;
-        border-radius: 0 !important;
-        font-size: 0.7rem !important;
-        font-weight: 600 !important;
-        text-transform: uppercase !important;
-        letter-spacing: 0.06em !important;
-        line-height: 1.3 !important;
-        transform: translateY(-10px) !important;
-        opacity: 0;
-        transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.4s cubic-bezier(0.16, 1, 0.3, 1) !important;
-        white-space: normal !important;
-        word-wrap: break-word !important;
-        overflow-wrap: break-word !important;
-        max-width: 100% !important;
-        width: 100% !important;
-        box-sizing: border-box !important;
-    }
-
-    .archive-card.active .archive-card-title,
-    .archive-strip .archive-card.active .archive-card-title,
-    .work-stack-card.active .work-card-title {
-        transform: translateY(0) !important;
-        opacity: 1 !important;
-    }
-}
-/* ========================================
-   HIDE FORM HINT
-   ======================================== */
-.form-hint { display: none !important; }
-/* Hide content until language is applied */
-.lang-en [data-ru-only] { display: none !important; }
-.lang-ru [data-en-only] { display: none !important; }
-
-/* ========================================
-   MOBILE BROWSER BAR FIX
-   ======================================== */
-@supports (height: 100svh) {
-    body.home-page, body.no-scroll { height: 100svh; }
-    .works-stack-container { height: 100svh; }
-}
-
-/* Запас снизу для футера на мобилке — чтобы панель не перекрывала */
-@media (max-width: 768px) {
-    .main-footer {
-        padding-bottom: calc(20px + env(safe-area-inset-bottom) + 10px) !important;
-    }
-}
-
-/* ========================================
-   MOBILE: COMMON RULES (ALL PHONES)
-   ======================================== */
-@media (max-width: 768px) {
-    /* Правильная высота с учётом панели Safari */
-    body.home-page, body.info-page, body.shop-page, body.no-scroll {
-        height: 100svh !important;
-    }
-
-    /* Запас снизу под футер + панель Safari */
-    body.home-page .landing-container {
-        padding-bottom: calc(130px + env(safe-area-inset-bottom)) !important;
-    }
-
-    /* Футер компактнее */
-    .main-footer {
-        padding: 14px 20px calc(14px + env(safe-area-inset-bottom)) !important;
-        font-size: 0.85rem !important;
-    }
-}
-
-/* ========================================
-   SE ONLY: SCALE DOWN (≤375px)
-   ======================================== */
-@media (max-width: 375px) {
-    body.home-page .home-avatar,
-    body.home-page .home-avatar img {
-        width: clamp(36px, 10vw, 44px) !important;
-        height: clamp(36px, 10vw, 44px) !important;
-    }
-
-    body.home-page .intro-greeting {
-        font-size: clamp(1.1rem, 4.5vw, 1.25rem) !important;
-    }
-
-    body.home-page .intro-text {
-        font-size: clamp(0.88rem, 3.4vw, 1rem) !important;
-    }
-
-    body.home-page .intro-cta-button {
-        padding: clamp(8px, 2.5vw, 10px) clamp(14px, 4vw, 18px) !important;
-        font-size: clamp(0.78rem, 3vw, 0.88rem) !important;
-    }
 
     body.home-page .oval-carousel {
-        height: clamp(180px, 50vw, 240px) !important;
+        height: clamp(180px, 36dvh, 320px) !important;
+        margin: clamp(10px, 2.5dvh, 30px) 0 clamp(10px, 2.5dvh, 30px) !important;
     }
-
     body.home-page .carousel-item {
-        width: clamp(56px, 16vw, 80px) !important;
-        height: clamp(56px, 16vw, 80px) !important;
+        width: clamp(60px, 11dvh, 100px) !important;
+        height: clamp(60px, 11dvh, 100px) !important;
     }
 
-    /* Архив — ленты меньше только на SE */
-    body.archive-page .archive-strip .archive-card {
-        width: clamp(95px, 25vw, 130px) !important;
-    }
-    body.archive-page .archive-card-title,
-    body.archive-page .archive-strip .archive-card-title {
-        font-size: clamp(0.5rem, 1.8vw, 0.62rem) !important;
-    }
-    body.archive-page .archive-card-tags,
-    body.archive-page .archive-strip .archive-card-tags {
-        font-size: clamp(0.48rem, 1.6vw, 0.58rem) !important;
-    }
-}
-/* ========================================
-   SAFARI IOS: STABLE HEIGHT (FALLBACK)
-   ======================================== */
-@supports not (height: 100svh) {
-    body.home-page,
-    body.info-page,
-    body.shop-page,
-    body.no-scroll {
-        height: 100vh !important;
-    }
-}
-
-/* ========================================
-   SMALL SCREENS (SE и меньше): ВСЁ СЖИМАЕТСЯ
-   ======================================== */
-@media (max-width: 400px) {
-
-    /* овал сжимается сильнее */
-    body.home-page .oval-carousel {
-        height: 220px !important;
-        transform: scale(0.72) !important;
-        transform-origin: center center !important;
-        margin: 0 0 6px !important;
-    }
-
-    /* аватар меньше */
     body.home-page .home-avatar,
     body.home-page .home-avatar img {
-        width: 36px !important;
-        height: 36px !important;
-        margin-bottom: 10px !important;
+        width: clamp(32px, 5.6dvh, 52px) !important;
+        height: clamp(32px, 5.6dvh, 52px) !important;
+        margin-bottom: clamp(10px, 2.2dvh, 20px) !important;
     }
 
-    /* приветствие меньше */
     body.home-page .intro-greeting {
-        font-size: 1.05rem !important;
-        margin-bottom: 6px !important;
+        font-size: clamp(1rem, 2.5dvh, 1.45rem) !important;
+        gap: clamp(8px, 1.8dvh, 16px) !important;
     }
 
-    /* текст меньше */
     body.home-page .intro-text {
-        font-size: 0.85rem !important;
+        font-size: clamp(0.82rem, 2dvh, 1.15rem) !important;
         line-height: 1.3 !important;
-        margin-bottom: 10px !important;
     }
 
-    /* кнопка меньше */
     body.home-page .intro-cta-button {
-        padding: 8px 14px !important;
-        font-size: 0.78rem !important;
-        margin-top: 8px !important;
+        font-size: clamp(0.72rem, 1.6dvh, 0.95rem) !important;
+        padding: clamp(8px, 1.3dvh, 12px) clamp(14px, 2.2dvh, 20px) !important;
+        margin-top: clamp(10px, 2.2dvh, 16px) !important;
     }
 
-    /* архив — ленты меньше */
     body.archive-page .archive-strip .archive-card {
-        width: 110px !important;
+        width: clamp(95px, 20dvh, 180px) !important;
     }
     body.archive-page .archive-card-title,
     body.archive-page .archive-strip .archive-card-title {
-        font-size: 0.5rem !important;
-        padding: 2px 5px !important;
+        font-size: clamp(0.45rem, 1.25dvh, 0.7rem) !important;
     }
     body.archive-page .archive-card-tags,
     body.archive-page .archive-strip .archive-card-tags {
-        font-size: 0.45rem !important;
-        padding: 2px 5px !important;
-    }
-    body.archive-page .archive-arrow,
-    body.archive-page .archive-strip .archive-arrow {
-        width: 14px !important;
-        height: 14px !important;
-        background-size: 8px !important;
-    }
-    body.archive-page .archive-strips {
-        gap: 6px !important;
+        font-size: clamp(0.42rem, 1.25dvh, 0.7rem) !important;
     }
 }
