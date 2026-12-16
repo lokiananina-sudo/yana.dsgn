@@ -14,10 +14,12 @@ body {
     display: flex;
     flex-direction: column;
     min-height: 100vh;
+    min-height: 100dvh;
     overflow-x: hidden;
 }
 
-body.home-page, body.no-scroll, body.info-page, body.shop-page { height: 100vh; overflow: hidden; }
+
+body.home-page, body.no-scroll, body.info-page, body.shop-page { height: 100dvh; overflow: hidden; }
 
 /* ========================================
    2. GLOBAL ELEMENTS (BACKGROUND & CURSOR)
@@ -375,7 +377,7 @@ body.has-cursor .contact-modal-close { cursor: none !important; }
    7. WORKS STACK
    ======================================== */
 .works-stack-container {
-    position: fixed; top: 0; left: 0; width: 100%; height: 100vh; overflow: hidden;
+    position: fixed; top: 0; left: 0; width: 100%; height: 100dvh; overflow: hidden;
     display: flex; align-items: center; justify-content: flex-start; padding-top: 120px; padding-bottom: 80px;
 }
 .works-stack { display: flex; align-items: center; gap: 0; transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1); will-change: transform; }
@@ -464,7 +466,7 @@ body.info-page .info-photo {
 .meet-button:hover { background: #fff; color: #000; border-color: #fff; }
 
 .info-blue-bg {
-    position: fixed; bottom: 0; left: 0; width: 100%; height: 100vh;
+    position: fixed; bottom: 0; left: 0; width: 100%; height: 100dvh;
     background: rgb(37, 30, 240);
     z-index: -2;
     transform: scaleY(0); transform-origin: bottom; pointer-events: none;
@@ -1864,7 +1866,7 @@ body.shop-page { background-color: transparent !important; }
 .shop-orange-bg {
     position: fixed;
     bottom: 0; left: 0;
-    width: 100%; height: 100vh;
+    width: 100%; height: 100dvh;
     background: linear-gradient(160deg, #b35c1e 0%, #d25621 50%, #d24e0c 100%);
     z-index: -2;
     transform: scaleY(0);
@@ -2255,3 +2257,175 @@ body.shop-page { background-color: transparent !important; }
 /* Hide content until language is applied */
 .lang-en [data-ru-only] { display: none !important; }
 .lang-ru [data-en-only] { display: none !important; }
+
+/* ========================================
+   MOBILE BROWSER BAR FIX
+   ======================================== */
+@supports (height: 100dvh) {
+    body.home-page, body.no-scroll { height: 100dvh; }
+    .works-stack-container { height: 100dvh; }
+}
+
+/* Запас снизу для футера на мобилке — чтобы панель не перекрывала */
+@media (max-width: 768px) {
+    .main-footer {
+        padding-bottom: calc(20px + env(safe-area-inset-bottom) + 10px) !important;
+    }
+}
+
+/* ========================================
+   HOME MOBILE: COMPACT FOR SE (SCALED)
+   ======================================== */
+@media (max-width: 375px) {
+    /* Единый коэффициент масштабирования — меняй только его */
+    body.home-page {
+        --s: 0.82; /* 0.82 = всё уменьшается на 18%. Поставь 0.75 для сильнее, 0.9 для слабее */
+        
+        height: 100dvh !important;
+        overflow: hidden !important;
+    }
+    
+    body.home-page .landing-container {
+        height: 100dvh !important;
+        overflow-y: auto !important;
+        padding: calc(16px * var(--s)) calc(16px * var(--s)) calc(110px * var(--s)) !important;
+    }
+    
+    body.home-page .main-footer {
+        position: fixed !important;
+        bottom: 0 !important;
+        left: 0 !important;
+        width: 100% !important;
+        margin-top: 0 !important;
+        padding: calc(20px * var(--s)) calc(16px * var(--s)) calc((16px + env(safe-area-inset-bottom)) * var(--s)) !important;
+        order: 10 !important;
+    }
+body.home-page .intro-block {
+    gap: calc(14px * var(--s)) !important;
+    margin: calc(70px * var(--s)) auto 0 !important;
+    max-width: calc(400px * var(--s)) !important;
+}
+
+body.home-page .oval-carousel {
+    height: calc(190px * var(--s)) !important;
+    margin: calc(60px * var(--s)) 0 calc(24px * var(--s)) !important;
+}
+    
+    body.home-page .carousel-item {
+        width: calc(100px * var(--s)) !important;
+        height: calc(100px * var(--s)) !important;
+    }
+    
+    body.home-page .home-avatar,
+    body.home-page .home-avatar img {
+        width: calc(50px * var(--s)) !important;
+        height: calc(50px * var(--s)) !important;
+        margin-bottom: calc(20px * var(--s)) !important;
+    }
+    
+    body.home-page .intro-greeting {
+        font-size: calc(1.4rem * var(--s)) !important;
+        gap: calc(10px * var(--s)) !important;
+    }
+    
+    body.home-page .intro-text {
+        font-size: calc(1.1rem * var(--s)) !important;
+        line-height: 1.25 !important;
+    }
+    
+    body.home-page .intro-cta-button {
+        padding: calc(10px * var(--s)) calc(16px * var(--s)) !important;
+        font-size: calc(0.9rem * var(--s)) !important;
+        margin: calc(24px * var(--s)) auto 0 !important;
+    }
+}
+
+/* ========================================
+   ARCHIVE MOBILE: STRIPS FIT ON ONE SCREEN
+   ======================================== */
+@media (max-width: 375px) {
+body.archive-page {
+    --s: 0.7;
+}
+
+    /* контейнер и ленты */
+    body.archive-page .archive-page-container {
+        padding-top: calc(130px * var(--s) + 60px) !important;
+        padding-bottom: calc(120px * var(--s) + 40px) !important;
+    }
+    body.archive-page .archive-strips {
+        gap: calc(12px * var(--s)) !important;
+    }
+
+    /* карточки лент */
+    body.archive-page .archive-strip .archive-card {
+        width: calc(180px * var(--s)) !important;
+    }
+    body.archive-page .archive-card-overlay {
+        padding: calc(14px * var(--s)) calc(12px * var(--s)) !important;
+    }
+
+    /* плашка названия */
+    body.archive-page .archive-card-title,
+    body.archive-page .archive-strip .archive-card-title {
+        font-size: calc(0.7rem * var(--s)) !important;
+        padding: calc(3px * var(--s)) calc(10px * var(--s)) !important;
+        letter-spacing: calc(0.06em * var(--s)) !important;
+    }
+
+    /* плашка тега */
+    body.archive-page .archive-card-tags,
+    body.archive-page .archive-strip .archive-card-tags {
+        font-size: calc(0.7rem * var(--s)) !important;
+        padding: calc(3px * var(--s)) calc(8px * var(--s)) !important;
+        letter-spacing: calc(0.06em * var(--s)) !important;
+    }
+
+    /* стрелка */
+    body.archive-page .archive-arrow,
+    body.archive-page .archive-strip .archive-arrow {
+        width: calc(20px * var(--s)) !
+    }
+}
+/* ========================================
+   PROJECT: TEXT FITS SCREEN (KEEPS SIZE)
+   ======================================== */
+.project-hero-text {
+    min-width: 0 !important;
+    max-width: 100% !important;
+}
+
+.project-description,
+.description-full,
+.description-col,
+.description-col p {
+    max-width: 100% !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+    overflow-wrap: anywhere !important;
+    word-break: break-word !important;
+    hyphens: auto !important;
+}
+
+/* заголовок проекта тоже переносится, не обрезается */
+.project-container .page-title {
+    white-space: normal !important;
+    overflow-wrap: anywhere !important;
+    word-break: break-word !important;
+}
+
+@media (max-width: 768px) {
+    .project-container {
+        overflow-x: hidden !important;
+        padding-left: 20px !important;
+        padding-right: 20px !important;
+    }
+    .project-hero-row {
+        flex-direction: column !important;
+        width: 100% !important;
+    }
+    .description-full {
+        font-size: clamp(1.2rem, 5.5vw, 1.5rem) !important;
+        line-height: 1.2 !important;
+    }
+}
