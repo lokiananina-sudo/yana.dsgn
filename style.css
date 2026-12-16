@@ -2127,7 +2127,7 @@ body.shop-page { background-color: transparent !important; }
 /* ========================================
    ADAPTIVE HEIGHT: на XR = эталон, ниже = всё уменьшается
    ======================================== */
-@media (max-width: 768px) {
+@media (max-width: 812px) {
 
     body.home-page .oval-carousel {
         height: clamp(180px, 36dvh, 320px) !important;
