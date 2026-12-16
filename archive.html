@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta charset="UTF-8">
+    <title>Archive - Yana</title>
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Apply language before render — no flicker -->
+    <script>
+        (function() {
+            const savedLang = localStorage.getItem('siteLang') || 'en';
+            document.documentElement.lang = savedLang;
+            document.documentElement.classList.add('lang-' + savedLang);
+
+            document.addEventListener('DOMContentLoaded', function() {
+                const elements = document.querySelectorAll('[data-en][data-ru]');
+                elements.forEach(el => {
+                    const text = savedLang === 'en' ? el.dataset.en : el.dataset.ru;
+                    if (text) el.innerHTML = text;
+                });
+
+                const placeholders = document.querySelectorAll('[data-en-placeholder][data-ru-placeholder]');
+                placeholders.forEach(el => {
+                    el.placeholder = savedLang === 'en' ? el.dataset.enPlaceholder : el.dataset.ruPlaceholder;
+                });
+
+                const langSwitcher = document.getElementById('langSwitcher');
+                if (langSwitcher) langSwitcher.textContent = savedLang === 'en' ? 'RU' : 'EN';
+
+                document.body.style.visibility = 'visible';
+            });
+        })();
+    </script>
+
+    <style>
+        /* Hide wrong-language content until JS applies translation */
+        .lang-en [data-ru-only] { display: none !important; }
+        .lang-ru [data-en-only] { display: none !important; }
+    </style>
+</head>
+<body class="archive-page" style="visibility: hidden;">
+    <div class="background-orb"></div>
+
+    <header class="main-header header-small">
+        <div class="top-bar">
+            <div class="page-subtitle">
+                <p class="page-subtitle-line" data-en="*Idea playground." data-ru="*Полигон для идей.">*Idea playground.</p>
+                <p class="page-subtitle-line" data-en="Anything goes here." data-ru="Здесь можно всё.">Anything goes here.</p>
+            </div>
+            <nav class="full-width-nav">
+                <button class="lang-switcher" id="langSwitcher" aria-label="Switch language">RU</button>
+                <a href="index.html" data-en="Home" data-ru="Главная">Home</a>
+                <a href="works.html" data-en="Works" data-ru="Работы">Works</a>
+                <a href="archive.html" class="active" data-en="Archive" data-ru="Архив">Archive</a>
+                <a href="info.html" data-en="Info" data-ru="Инфо">Info</a>
+                <div class="nav-coming">
+                    <span class="coming-soon-label" data-en="Soon" data-ru="Скоро">Soon</span>
+                    <a href="shop.html" data-en="Shop" data-ru="Магазин">Shop</a>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <main class="archive-page-container">
+        <div class="archive-strips">
+
+            <!-- STRIP 1 → right -->
+            <div class="archive-strip strip-right">
+                <div class="archive-track">
+                    <div class="archive-card">
+                        <img src="img/a1.png" alt="Logo for NOOK" class="archive-card-img">
+                        <div class="archive-card-overlay">
+                            <div class="archive-card-title" data-en="Logo for 'NOOK'" data-ru="Логотип для 'NOOK'">Logo for "NOOK"</div>
+                            <div class="archive-card-tags" data-en="Identity / 2025" data-ru="Айдентика / 2025">Identity / 2025</div>
+                        </div>
+                    </div>
+                    <a href="https://www.behance.net/gallery/250469269/packaging-designOATEN" class="archive-card" target="_blank">
+                        <img src="img/project-5.jpg" alt="OATEN Packaging" class="archive-card-img">
+                        <div class="archive-card-overlay">
+                            <div class="archive-card-title" data-en="Packaging for oatmeal 'OATEN'" data-ru="Дизайн упаковки для овсянки 'OATEN'">Packaging for oatmeal "OATEN"</div>
+                            <div class="archive-card-tags" data-en="Packaging / 2026" data-ru="Упаковка / 2026">Packaging / 2026</div>
+                        </div>
+                        <div class="archive-arrow"></div>
+                    </a>
+                    <a href="https://www.behance.net/gallery/249706873/identity-and-illustrations-for-the-burger-bar-Mash" class="archive-card" target="_blank">
+                        <img src="img/a8.png" alt="Mash Brand Identity" class="archive-card-img">
+                        <div class="archive-card-overlay">
+                            <div class="archive-card-title" data-en="Brand identity for a burger joint 'Mash'" data-ru="Айдентика для бургерной 'Mash'">Brand identity for a burger joint "Mash"</div>
+                            <div class="archive-card-tags" data-en="Brand identity / 2026" data-ru="Айдентика / 2026">Brand identity / 2026</div>
+                        </div>
+                        <div class="archive-arrow"></div>
+                    </a>
+                    <a href="https://www.instagram.com/p/DaE823Vig-q/?utm_source=ig_web_button_share_sheet" class="archive-card" target="_blank">
+                        <img src="img/ill-4.png" alt="KINETIC Album Illustration" class="archive-card-img">
+                        <div class="archive-card-overlay">
+                            <div class="archive-card-title" data-en="Illustration for an album 'KINETIC'" data-ru="Иллюстрация для альбома 'KINETIC'">Illustration for an album "KINETIC"</div>
+                            <div class="archive-card-tags" data-en="Illustration / 2026" data-ru="Иллюстрация / 2026">Illustration / 2026</div>
+                        </div>
+                        <div class="archive-arrow"></div>
+                    </a>
+                    <div class="archive-card">
+                        <img src="img/a7.png" alt="SMACK App icon" class="archive-card-img">
+                        <div class="archive-card-overlay">
+                            <div class="archive-card-title" data-en="App icon design 'SMACK'" data-ru="Дизайн иконки приложения 'SMACK'">App icon design "SMACK"</div>
+                            <div class="archive-card-tags" data-en="App icon / 2026" data-ru="Иконка приложения / 2026">App icon / 2026</div>
+                        </div>
+                    </div>
+                    <div class="archive-card">
+                        <img src="img/a16.png" alt="YouToys Identity" class="archive-card-img">
+                        <div class="archive-card-overlay">
+                            <div class="archive-card-title" data-en="Brand identity for 'YouToys'" data-ru="Айдентика для 'YouToys'">Brand identity for "YouToys"</div>
+                            <div class="archive-card-tags" data-en="Identity / 2026" data-ru="Айдентика / 2026">Identity / 2026</div>
+                        </div>
+                    </div>
+                    <div class="archive-card">
+                        <img src="img/a5.png" alt="3D vinyl card" class="archive-card-img">
+                        <div class="archive-card-overlay">
+                            <div class="archive-card-title" data-en="3D greeting card for March 8th, designed like a vinyl record" data-ru="3D открытка на 8 марта в виде виниловой пластинки">3D greeting card for March 8th, designed like a vinyl record</div>
+                            <div class="archive-card-tags" data-en="3D / 2025" data-ru="3D / 2025">3D / 2025</div>
+                        </div>
+                    </div>
+                    <div class="archive-card">
+                        <img src="img/a12.png" alt="Merch for musician" class="archive-card-img">
+                        <div class="archive-card-overlay">
+                            <div class="archive-card-title" data-en="Merch for musician" data-ru="Мерч для музыканта">Merch for musician</div>
+                            <div class="archive-card-tags" data-en="Merch / 2026" data-ru="Мерч / 2026">Merch / 2026</div>
+                        </div>
+                    </div>
+                    <div class="archive-card">
+                        <img src="img/ui-1.png" alt="NOOK website" class="archive-card-img">
+                        <div class="archive-card-overlay">
+                            <div class="archive-card-title" data-en="Main screen of the website 'NOOK'" data-ru="Главный экран сайта 'NOOK'">Main screen of the website "NOOK"</div>
+                            <div class="archive-card-tags" data-en="UX/UI / 2026" data-ru="UX/UI / 2026">UX/UI / 2026</div>
+                        </div>
+                    </div>
+                    <div class="archive-card">
+                        <img src="img/a19.png" alt="New Year card" class="archive-card-img">
+                        <div class="archive-card-overlay">
+                            <div class="archive-card-title" data-en="Design for a New Year's card" data-ru="Дизайн новогодней открытки">Design for a New Year's card</div>
+                            <div class="archive-card-tags" data-en="Illustration / 2025" data-ru="Иллюстрация / 2025">Illustration / 2025</div>
+                        </div>
+                    </div>
+                    <div class="archive-card">
+                        <img src="img/arh11.png" alt="RDS Merch" class="archive-card-img">
+                        <div class="archive-card-overlay">
+                            <div class="archive-card-title" data-en="Merch for 'RDS'" data-ru="Мерч для 'RDS'">Merch for "RDS"</div>
+                            <div class="archive-card-tags" data-en="Merch / 2025" data-ru="Мерч / 2025">Merch / 2025</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- STRIP 2 → left -->
+            <div class="archive-strip strip-left">
+                <div class="archive-track">
+                    <a href="https://dprofile.ru/case/116172/brand-book-sanskrit-2024" class="archive-card" target="_blank">
+                        <img src="img/5-2.png" alt="Sanskrit Brand Book" class="archive-card-img">
+                        <div class="archive-card-overlay">
+                            <div class="archive-card-title" data-en="Sanskrit Brand Book" data-ru="Брендбук Sanskrit">Sanskrit Brand Book</div>
+                            <div class="archive-card-tags" data-en="Branding / 2024" data-ru="Брендинг / 2024">Branding / 2024</div>
+                        </div>
+                        <div class="archive-arrow"></div>
+                    </a>
+                    <div class="archive-card">
+                        <img src="img/a3.png" alt="Gazelle packaging" class="archive-card-img">
+                        <div class="archive-card-overlay">
+                            <div class="archive-card-title" data-en="Beer packaging 'Gazelle'" data-ru="Дизайн упаковки для пива 'Gazelle'">Beer packaging "Gazelle"</div>
+                            <div class="archive-card-tags" data-en="Packaging / 2024" data-ru="Упаковка / 2024">Packaging / 2024</div>
+                        </div>
+                    </div>
+                    <a href="https://www.behance.net/gallery/249706873/identity-and-illustrations-for-the-burger-bar-Mash" class="archive-card" target="_blank">
+                        <img src="img/a9.png" alt="Mash Illustrations" class="archive-card-img">
+                        <div class="archive-card-overlay">
+                            <div class="archive-card-title" data-en="Illustrations for a burger joint 'Mash'" data-ru="Иллюстрации для бургерной 'Mash'">Illustrations for a burger joint "Mash"</div>
+                            <div class="archive-card-tags" data-en="Illustrations / 2026" data-ru="Иллюстрации / 2026">Illustrations / 2026</div>
+                        </div>
+                        <div class="archive-arrow"></div>
+                    </a>
+                    <div class="archive-card">
+                        <img src="img/ill-7.png" alt="Sushi bar illustration" class="archive-card-img">
+                        <div class="archive-card-overlay">
+                            <div class="archive-card-title" data-en="Illustration for a sushi bar" data-ru="Иллюстрация для суши-бара">Illustration for a sushi bar</div>
+                            <div class="archive-card-tags" data-en="Illustration / 2025" data-ru="Иллюстрация / 2025">Illustration / 2025</div>
+                        </div>
+                    </div>
+                    <div class="archive-card">
+                        <img src="img/a4.png" alt="Font side logo" class="archive-card-img">
+                        <div class="archive-card-overlay">
+                            <div class="archive-card-title" data-en="Logo for the app 'Font side'" data-ru="Логотип для приложения 'Font side'">Logo for the app "Font side"</div>
+                            <div class="archive-card-tags" data-en="Logo / 2025" data-ru="Логотип / 2025">Logo / 2025</div>
+                        </div>
+                    </div>
+                    <div class="archive-card">
+                        <img src="img/a17.png" alt="Plastwood AI" class="archive-card-img">
+                        <div class="archive-card-overlay">
+                            <div class="archive-card-title" data-en="AI generation for a brand 'Plastwood'" data-ru="AI-генерация для бренда 'Plastwood'">AI generation for a brand "Plastwood"</div>
+                            <div class="archive-card-tags" data-en="AI / 2026" data-ru="AI / 2026">AI / 2026</div>
+                        </div>
+                    </div>
+                    <div class="archive-card">
+                        <img src="img/a6.png" alt="NO t-shirt" class="archive-card-img">
+                        <div class="archive-card-overlay">
+                            <div class="archive-card-title" data-en="T-shirt design for 'NO'" data-ru="Дизайн футболки для 'NO'">T-shirt design for "NO"</div>
+                            <div class="archive-card-tags" data-en="Merch / 2024" data-ru="Мерч / 2024">Merch / 2024</div>
+                        </div>
+                    </div>
+                    <div class="archive-card">
+                        <img src="img/a13.png" alt="Event illustration" class="archive-card-img">
+                        <div class="archive-card-overlay">
+                            <div class="archive-card-title" data-en="Illustration for an event" data-ru="Иллюстрация для мероприятия">Illustration for an event</div>
+                            <div class="archive-card-tags" data-en="Illustration / 2025" data-ru="Иллюстрация / 2025">Illustration / 2025</div>
+                        </div>
+                    </div>
+                    <div class="archive-card">
+                        <img src="img/ui-5.png" alt="Boomerang app" class="archive-card-img">
+                        <div class="archive-card-overlay">
+                            <div class="archive-card-title" data-en="UX/UI design for 'Boomerang' app" data-ru="UX/UI дизайн приложения 'Boomerang'">UX/UI apps "Boomerang"</div>
+                            <div class="archive-card-tags" data-en="UX/UI / 2026" data-ru="UX/UI / 2026">UX/UI / 2026</div>
+                        </div>
+                    </div>
+                    <div class="archive-card">
+                        <img src="img/arh12.png" alt="New Year card" class="archive-card-img">
+                        <div class="archive-card-overlay">
+                            <div class="archive-card-title" data-en="Design for a New Year's card" data-ru="Дизайн новогодней открытки">Design for a New Year's card</div>
+                            <div class="archive-card-tags" data-en="Illustration / 2025" data-ru="Иллюстрация / 2025">Illustration / 2025</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- STRIP 3 → right -->
+            <div class="archive-strip strip-right">
+                <div class="archive-track">
+                    <a href="https://www.instagram.com/p/DVaDgcUiidt/?utm_source=ig_web_button_share_sheet" class="archive-card" target="_blank">
+                        <img src="img/5-6.png" alt="SHARED GROUND Merch" class="archive-card-img">
+                        <div class="archive-card-overlay">
+                            <div class="archive-card-title" data-en="Brand identity for 'SHARED GROUND'" data-ru="Айдентика для 'SHARED GROUND'">Brand identity for "SHARED GROUND"</div>
+                            <div class="archive-card-tags" data-en="Merch / 2026" data-ru="Мерч / 2026">Merch / 2026</div>
+                        </div>
+                        <div class="archive-arrow"></div>
+                    </a>
+                    <a href="https://www.behance.net/gallery/245830335/Identity-and-label-design-for-a-wine-bar-Chiaroscuro" class="archive-card" target="_blank">
+                        <img src="img/5-7.png" alt="Chiaroscuro Identity" class="archive-card-img">
+                        <div class="archive-card-overlay">
+                            <div class="archive-card-title" data-en="Identity and label design for a wine bar 'Chiaroscuro'" data-ru="Айдентика и дизайн этикеток для винного бара 'Chiaroscuro'">Identity and label design for a wine bar "Chiaroscuro"</div>
+                            <div class="archive-card-tags" data-en="Identity / 2026" data-ru="Айдентика / 2026">Identity / 2026</div>
+                        </div>
+                        <div class="archive-arrow"></div>
+                    </a>
+                    <div class="archive-card">
+                        <img src="img/a10.png" alt="RDS Merch" class="archive-card-img">
+                        <div class="archive-card-overlay">
+                            <div class="archive-card-title" data-en="Merch for 'RDS'" data-ru="Мерч для 'RDS'">Merch for "RDS"</div>
+                            <div class="archive-card-tags" data-en="Merch / 2025" data-ru="Мерч / 2025">Merch / 2025</div>
+                        </div>
+                    </div>
+                    <div class="archive-card">
+                        <img src="img/ill-6.png" alt="Adidas illustration" class="archive-card-img">
+                        <div class="archive-card-overlay">
+                            <div class="archive-card-title" data-en="Concept illustration for Adidas" data-ru="Концепт-иллюстрация для Adidas">Concept illustration for Adidas</div>
+                            <div class="archive-card-tags" data-en="Illustration / 2026" data-ru="Иллюстрация / 2026">Illustration / 2026</div>
+                        </div>
+                    </div>
+                    <div class="archive-card">
+                        <img src="img/a18.png" alt="Plastwood posts" class="archive-card-img">
+                        <div class="archive-card-overlay">
+                            <div class="archive-card-title" data-en="Posts for 'Plastwood'" data-ru="Посты для 'Plastwood'">Posts for "Plastwood"</div>
+                            <div class="archive-card-tags" data-en="Identity / 2026" data-ru="Айдентика / 2026">Identity / 2026</div>
+                        </div>
+                    </div>
+                    <div class="archive-card">
+                        <img src="img/a11.png" alt="SPICA merch" class="archive-card-img">
+                        <div class="archive-card-overlay">
+                            <div class="archive-card-title" data-en="Merch design for 'SPICA'" data-ru="Дизайн мерча для 'SPICA'">Merch design for "SPICA"</div>
+                            <div class="archive-card-tags" data-en="Merch / 2025" data-ru="Мерч / 2025">Merch / 2025</div>
+                        </div>
+                    </div>
+                    <div class="archive-card">
+                        <img src="img/a14.png" alt="Event illustration" class="archive-card-img">
+                        <div class="archive-card-overlay">
+                            <div class="archive-card-title" data-en="Illustration for an event" data-ru="Иллюстрация для мероприятия">Illustration for an event</div>
+                            <div class="archive-card-tags" data-en="Illustration / 2025" data-ru="Иллюстрация / 2025">Illustration / 2025</div>
+                        </div>
+                    </div>
+                    <div class="archive-card">
+                        <img src="img/a15.png" alt="Boomerang fragment" class="archive-card-img">
+                        <div class="archive-card-overlay">
+                            <div class="archive-card-title" data-en="Fragment of the Boomerang app" data-ru="Фрагмент приложения Boomerang">Fragment of the Boomerang app</div>
+                            <div class="archive-card-tags" data-en="UX/UI / 2026" data-ru="UX/UI / 2026">UX/UI / 2026</div>
+                        </div>
+                    </div>
+                    <div class="archive-card">
+                        <img src="img/a2.png" alt="LOKKA Identity" class="archive-card-img">
+                        <div class="archive-card-overlay">
+                            <div class="archive-card-title" data-en="Brand identity for 'LOKKA'" data-ru="Айдентика для 'LOKKA'">Brand identity for "LOKKA"</div>
+                            <div class="archive-card-tags" data-en="Identity / 2025" data-ru="Айдентика / 2025">Identity / 2025</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <footer class="main-footer">
+        <div class="footer-left">
+            <span data-en="© 2026 Yana" data-ru="© 2026 Яна">© 2026 Yana</span>
+        </div>
+        <div class="footer-center">
+            <a href="https://www.instagram.com/synlab_22" target="_blank">Insta</a>
+            <a href="https://t.me/@UNDER22SSTAND" target="_blank">Telegram</a>
+            <a href="https://www.behance.net/pelsh" target="_blank">Behance</a>
+        </div>
+        <div class="footer-right">
+            <a href="mailto:lokiananina@gmail.com" class="discuss-button" data-en="Write to email" data-ru="Написать на почту">Write to email</a>
+        </div>
+    </footer>
+
+    <div class="custom-cursor" id="customCursor"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>

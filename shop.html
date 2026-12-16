@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>Shop - Yana</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script>
+    (function() {
+        var lang = localStorage.getItem('siteLang') || 'en';
+        document.documentElement.lang = lang;
+        document.documentElement.classList.add('lang-' + lang);
+    })();
+    </script>
+</head>
+<body class="shop-page">
+    <div class="info-blue-bg shop-orange-bg" id="shopOrangeBg"></div>
+
+    <header class="main-header header-small">
+        <div class="top-bar">
+            <h1 class="page-title" data-en="Shop" data-ru="Магазин">Shop</h1>
+            <nav class="full-width-nav">
+                <button class="lang-switcher" id="langSwitcher" aria-label="Switch language">RU</button>
+                <a href="index.html" data-en="Home" data-ru="Главная">Home</a>
+                <a href="works.html" data-en="Works" data-ru="Работы">Works</a>
+                <a href="archive.html" data-en="Archive" data-ru="Архив">Archive</a>
+                <a href="info.html" data-en="Info" data-ru="Инфо">Info</a>
+                <div class="nav-coming">
+                    <span class="coming-soon-label" data-en="Soon" data-ru="Скоро">Скоро</span>
+                    <a href="shop.html" class="active" data-en="Shop" data-ru="Магазин">Shop</a>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <main class="page-container">
+        <div class="coming-soon-block">
+            <h2 class="coming-soon-title" data-en="Shop is opening soon." data-ru="Магазин скоро откроется.">Магазин скоро откроется</h2>
+            <p class="coming-soon-sub" data-en="Quiet. We're making what you'll want to steal with your eyes." data-ru="Тише. Готовим то, что захочется украсть глазами.">Тише. Готовим то, что захочется украсть глазами.</p>
+            <img src="img/illshop.png" alt="" class="coming-soon-illustration">
+        </div>
+    </main>
+
+    <footer class="main-footer">
+        <div class="footer-left">
+            <span data-en="© 2026 Yana" data-ru="© 2026 Яна">© 2026 Яна</span>
+        </div>
+        <div class="footer-center">
+            <a href="https://www.instagram.com/synlab_22" target="_blank">Insta</a>
+            <a href="https://t.me/@UNDER22SSTAND" target="_blank">Telegram</a>
+            <a href="https://www.behance.net/pelsh" target="_blank">Behance</a>
+        </div>
+        <div class="footer-right">
+            <a href="mailto:lokiananina@gmail.com" class="discuss-button" data-en="Write to email" data-ru="Написать на почту">Написать на почту</a>
+        </div>
+    </footer>
+
+    <div class="custom-cursor" id="customCursor"></div>
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>Info - Yana</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@400;500;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+    <script>
+(function() {
+    var lang = localStorage.getItem('siteLang') || 'en';
+    document.documentElement.lang = lang;
+    document.documentElement.classList.add('lang-' + lang);
+})();
+</script>
+</head>
+<body class="info-page">
+    <div class="background-orb"></div>
+
+    <!-- HEADER -->
+    <header class="main-header header-small">
+        <div class="top-bar">
+           <nav class="full-width-nav">
+    <button class="lang-switcher" id="langSwitcher" aria-label="Switch language">RU</button>
+    <a href="index.html" data-en="Home" data-ru="Главная">Home</a>
+    <a href="works.html" data-en="Works" data-ru="Работы">Works</a>
+    <a href="archive.html" data-en="Archive" data-ru="Архив">Archive</a>
+    <a href="info.html" class="active" data-en="Info" data-ru="Инфо">Info</a>
+<div class="nav-coming">
+    <span class="coming-soon-label" data-en="Soon" data-ru="Скоро">Soon</span>
+    <a href="shop.html" data-en="Shop" data-ru="Магазин">Shop</a>
+</div>
+        </div>
+    </header>
+
+    <main class="landing-container">
+        <div class="intro-block" style="gap: 20px;">
+
+            <div class="intro-text">
+                <p data-en="My name is <b>Yana</b>! I am a multidisciplinary designer; I build brands by developing them from the inside out. My expertise includes <span class='text-tag tag-identity'>brand identity</span> <span class='text-tag tag-uiux'>UI/UX design</span> <span class='text-tag tag-merch'>merch</span> <span class='text-tag tag-packaging'>packaging</span> <span class='text-tag tag-illustration'>illustration</span>."
+                   data-ru="Меня зовут <b>Яна</b>! Я мультидисциплинарный дизайнер; я создаю бренды, прорабатывая их изнутри. Моя специализация охватывает разработку <span class='text-tag tag-identity'>фирменного стиля</span>, <span class='text-tag tag-uiux'>UI/UX-дизайн</span>, <span class='text-tag tag-merch'>мерч</span>, создание <span class='text-tag tag-packaging'>упаковки</span> и <span class='text-tag tag-illustration'>иллюстрацию</span>.">
+                    Меня зовут <b>Яна</b>! Я мультидисциплинарный дизайнер; я создаю бренды, прорабатывая их изнутри. Моя специализация охватывает разработку <span class='text-tag tag-identity'>фирменного стиля</span>, <span class='text-tag tag-uiux'>UI/UX-дизайн</span>, <span class='text-tag tag-merch'>мерч</span>, создание <span class='text-tag tag-packaging'>упаковки</span> и <span class='text-tag tag-illustration'>иллюстрацию</span>.
+                </p>
+                <p data-en="I don't rely on templates — instead, I uncover the unique spark within each project and transform it into a visual system that truly works."
+                   data-ru="Я не использую шаблоны — вместо этого я нахожу уникальную искру в каждом проекте и превращаю её в визуальную систему, которая действительно работает.">
+                    Я не использую шаблоны — вместо этого я нахожу уникальную искру в каждом проекте и превращаю её в визуальную систему, которая действительно работает.
+                </p>
+            </div>
+
+            <div class="info-clients-text">
+                <p class="clients-title" data-en="Selected Clients" data-ru="Избранные клиенты">Избранные клиенты</p>
+                <p class="clients-line">Rosatom, Ostrovok!, Sanskrit, YouToys, Parus</p>
+                <p class="clients-line">LD, Mira, Ятек, Сбер, LOKKA</p>
+            </div>
+
+            <div class="info-photo">
+                <img src="img/1111.png" alt="Yana">
+                <img src="img/open.png" alt="Open for collaboration" class="collab-sticker">
+            </div>
+
+            <div class="info-contact">
+                <p class="contact-label" data-en="Created something bold?" data-ru="Создадим что-то смелое?">Создадим что-то смелое?</p>
+                <a href="mailto:lokiananina@gmail.com" class="contact-email">lokiananina@gmail.com</a>
+            </div>
+
+        </div>
+
+        <!-- Мобильный CTA блок -->
+        <div class="mobile-cta-block">
+            <img src="img/клубок.png" alt="" class="mobile-cta-illustration">
+            <h3 class="mobile-cta-title" data-en="Your idea is already good.<br>It just needs design." data-ru="Твоя идея уже хорошая.<br>Ей просто нужен дизайн.">Твоя идея уже хорошая.<br>Ей просто нужен дизайн.</h3>
+            <p class="mobile-cta-sub" data-en="Describe it in two words — I'll handle the rest." data-ru="Опиши в двух словах — остальное я возьму на себя.">Опиши в двух словах — остальное я возьму на себя.</p>
+            <a href="#" onclick="openContactForm(); return false;" class="discuss-button mobile-discuss-btn" data-en="Fill the form" data-ru="Заполнить форму">
+                <span class="cta-text">Заполнить форму</span>
+            </a>
+        </div>
+
+    </main>
+
+    <div class="info-blue-bg" id="infoBlueBg"></div>
+
+    <!-- Десктопный CTA-блок -->
+    <div class="info-cta-corner">
+        <img src="img/клубок.png" alt="" class="info-cta-illustration">
+        <h3 class="info-cta-title" data-en="Your idea is already good.<br>It just needs design." data-ru="Твоя идея уже хорошая.<br>Ей просто нужен дизайн.">Твоя идея уже хорошая.<br>Ей просто нужен дизайн.</h3>
+        <p class="info-cta-sub" data-en="Describe it in two words — I'll handle the rest." data-ru="Опиши в двух словах — остальное я возьму на себя.">Опиши в двух словах — остальное я возьму на себя.</p>
+        <a href="#" onclick="openContactForm(); return false;" class="intro-cta-button" data-en="Fill the form" data-ru="Заполнить форму">
+            <span class="cta-text">Заполнить форму</span>
+            <span class="cta-arrow">→</span>
+        </a>
+    </div>
+
+    <footer class="main-footer">
+        <div class="footer-left">
+            <span data-en="© 2026 Yana" data-ru="© 2026 Яна">© 2026 Яна</span>
+        </div>
+        <div class="footer-center">
+            <a href="https://www.instagram.com/synlab_22" target="_blank">Insta</a>
+            <a href="https://t.me/@UNDER22SSTAND" target="_blank">Telegram</a>
+            <a href="https://www.behance.net/pelsh" target="_blank">Behance</a>
+        </div>
+        <div class="footer-right">
+            <a href="mailto:lokiananina@gmail.com" class="discuss-button" data-en="Write to email" data-ru="Написать на почту">Написать на почту</a>
+        </div>
+    </footer>
+
+    <div class="custom-cursor" id="customCursor"></div>
+
+    <!-- Модальное окно формы -->
+    <div class="contact-modal" id="contactModal">
+        <div class="contact-modal-overlay"></div>
+        <div class="contact-modal-content">
+            <button class="contact-modal-close" id="contactModalClose">✕</button>
+            <h3 class="contact-modal-title" data-en="Let's create something bold" data-ru="Давайте создадим что-то смелое">Давайте создадим что-то смелое</h3>
+            <form class="contact-form" id="contactForm" action="https://api.web3forms.com/submit" method="POST">
+                <input type="hidden" name="access_key" value="8af8fbdc-87ae-4d4d-9940-c19a91a8abde">
+                <input type="hidden" name="subject" value="Новая заявка с сайта">
+                <input type="hidden" name="from_name" value="Yana Website">
+
+                <div class="form-group">
+                    <label for="formName" data-en="Your name" data-ru="Ваше имя">Ваше имя</label>
+                    <input type="text" id="formName" name="name" required
+                           data-en-placeholder="Enter your name"
+                           data-ru-placeholder="Введите имя"
+                           placeholder="Введите имя">
+                </div>
+
+                <div class="form-group">
+                    <label data-en="Task category" data-ru="Категория задачи">Категория задачи</label>
+                    <div class="category-buttons">
+                        <div class="category-btn cat-identity" data-value="identity">
+                            <span class="category-btn-label" data-en="Brand identity" data-ru="Фирменный стиль">Фирменный стиль</span>
+                        </div>
+                        <div class="category-btn cat-uiux" data-value="uiux">
+                            <span class="category-btn-label" data-en="UI/UX design" data-ru="UI/UX дизайн">UI/UX дизайн</span>
+                        </div>
+                        <div class="category-btn cat-merch" data-value="merch">
+                            <span class="category-btn-label" data-en="Merch" data-ru="Мерч">Мерч</span>
+                        </div>
+                        <div class="category-btn cat-packaging" data-value="packaging">
+                            <span class="category-btn-label" data-en="Packaging" data-ru="Упаковка">Упаковка</span>
+                        </div>
+                        <div class="category-btn cat-illustration" data-value="illustration">
+                            <span class="category-btn-label" data-en="Illustration" data-ru="Иллюстрация">Иллюстрация</span>
+                        </div>
+                        <div class="category-btn cat-other" data-value="other">
+                            <span class="category-btn-label" data-en="Other" data-ru="Другое">Другое</span>
+                        </div>
+                    </div>
+                    <input type="hidden" id="formCategory" name="category" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="formDescription" data-en="Task description" data-ru="Описание задачи">Описание задачи</label>
+                    <textarea id="formDescription" name="description" rows="4" required
+                              data-en-placeholder="Describe your task..."
+                              data-ru-placeholder="Опишите вашу задачу..."
+                              placeholder="Опишите вашу задачу..."></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="formContact" data-en="How to reach you?" data-ru="Как с вами связаться?">Как с вами связаться?</label>
+                    <input type="text" id="formContact" name="contact" required
+                           data-en-placeholder="Email or social media"
+                           data-ru-placeholder="Почта или соцсети"
+                           placeholder="Почта или соцсети">
+                </div>
+
+                <div class="form-actions">
+                    <button type="button" class="form-cancel-btn" id="formCancelBtn" data-en="Cancel" data-ru="Отмена">Отмена</button>
+                    <button type="submit" class="form-submit-btn" data-en="Send" data-ru="Отправить">Отправить</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
