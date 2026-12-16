@@ -466,10 +466,15 @@ body.info-page .info-photo {
 .meet-button:hover { background: #fff; color: #000; border-color: #fff; }
 
 .info-blue-bg {
-    position: fixed; bottom: 0; left: 0; width: 100%; height: 100svh;
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    min-height: 100vh;
     background: rgb(37, 30, 240);
     z-index: -2;
-    transform: scaleY(0); transform-origin: bottom; pointer-events: none;
+    transform: scaleY(0);
+    transform-origin: top;
+    pointer-events: none;
 }
 .info-blue-bg.animate { animation: expandBlueBg 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
 @keyframes expandBlueBg { 0% { transform: scaleY(0); } 100% { transform: scaleY(1); } }
