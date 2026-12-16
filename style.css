@@ -2210,3 +2210,9 @@ body.shop-page { background-color: transparent !important; }
 .archive-strip .archive-card-overlay {
     padding: 0 !important;
 }
+/* Мобилка: лёгкий горизонтальный свайп работ */
+@media (max-width: 768px) {
+    .works-stack-container {
+        touch-action: pan-x !important;
+    }
+}

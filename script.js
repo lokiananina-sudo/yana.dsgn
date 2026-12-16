@@ -762,3 +762,25 @@ if (window.matchMedia('(pointer: fine)').matches) {
     }
 })();
 
+/* ========================================
+   WORKS MOBILE: чисто до первого свайпа
+   ======================================== */
+(function(){
+    if (window.innerWidth > 768) return;
+    if (!document.body.classList.contains('works-page')) return;
+    
+    const cards = document.querySelectorAll('.work-stack-card');
+    cards.forEach(c => c.classList.remove('active'));
+    
+    let engaged = false;
+    const stack = document.querySelector('.works-stack-container');
+    if (!stack) return;
+    
+    function onFirstInteraction(){
+        if (engaged) return;
+        engaged = true;
+    }
+    
+    stack.addEventListener('touchstart', onFirstInteraction, {once: true, passive: true});
+    stack.addEventListener('pointerdown', onFirstInteraction, {once: true});
+})();
