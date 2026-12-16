@@ -2350,3 +2350,38 @@ body.shop-page { background-color: transparent !important; }
         height: 100vh !important;
     }
 }
+
+/* ========================================
+   SMALL SCREENS (SE и меньше): ОВАЛ СЖИМАЕТСЯ ЦЕЛИКОМ
+   ======================================== */
+@media (max-width: 400px) {
+
+    /* весь овал уменьшается как единое целое (карточки + разлёт) */
+    body.home-page .oval-carousel {
+        height: 250px !important;
+        transform: scale(0.82) !important;
+        transform-origin: center center !important;
+        margin: 6px 0 10px !important;
+    }
+
+    /* текст, ава, кнопка — компактнее, чтобы всё влезло */
+    body.home-page .home-avatar,
+    body.home-page .home-avatar img {
+        width: 40px !important;
+        height: 40px !important;
+    }
+    body.home-page .intro-greeting {
+        font-size: 1.15rem !important;
+    }
+    body.home-page .intro-text {
+        font-size: 0.92rem !important;
+        line-height: 1.3 !important;
+    }
+    body.home-page .intro-cta-button {
+        padding: 9px 16px !important;
+        font-size: 0.82rem !important;
+    }
+    body.home-page .intro-block {
+        margin-top: 10px !important;
+    }
+}
