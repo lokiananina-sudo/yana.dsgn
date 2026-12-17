@@ -2391,3 +2391,39 @@ body.shop-page { background-color: transparent !important; }
     }
     
 }
+
+/* ========================================
+   ARCHIVE MOBILE: фикс ленты + стрелка = плашка тега
+   ======================================== */
+@media (max-width: 812px) {
+    body.archive-page .archive-strip .archive-card {
+        width: 170px !important;
+    }
+    body.archive-page .archive-card-title,
+    body.archive-page .archive-strip .archive-card-title {
+        font-size: 0.62rem !important;
+    }
+    body.archive-page .archive-card-tags,
+    body.archive-page .archive-strip .archive-card-tags {
+        font-size: 0.62rem !important;
+        padding: 3px 6px !important;
+    }
+}
+
+@media (max-width: 768px) {
+    .archive-card .archive-arrow,
+    .archive-strip .archive-card .archive-arrow {
+        width: 18px !important;
+        height: 18px !important;
+        background-size: 10px !important;
+        bottom: 0 !important;
+        right: 0 !important;
+        opacity: 0 !important;
+        transform: none !important;
+        transition: opacity 0.3s ease !important;
+    }
+    .archive-card.active .archive-arrow,
+    .archive-strip .archive-card.active .archive-arrow {
+        opacity: 1 !important;
+    }
+}
