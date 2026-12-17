@@ -18,7 +18,6 @@ body {
     overflow-x: hidden;
 }
 
-
 body.home-page, body.no-scroll, body.info-page, body.shop-page { height: 100svh; overflow: hidden; }
 
 /* ========================================
@@ -855,7 +854,7 @@ body.info-page .mobile-discuss-btn:hover::after {
     .work-stack-card .work-card-title { font-size: 1.15rem; }
     .work-stack-card .work-card-overlay { padding: 18px 16px; }
     .work-stack-card { flex-shrink: 0 !important; width: 240px; height: 320px; transition: width 0.2s ease, height 0.2s ease, box-shadow 0.2s ease, z-index 0s; }
-.works-stack .work-stack-card.active { width: 320px !important; height: 320px !important; z-index: 100 !important; box-shadow: 0 25px 80px rgba(0, 0, 0, 0.6) !important; transition: width 0.2s ease, height 0.2s ease, box-shadow 0.2s ease, z-index 0s; }
+    .works-stack .work-stack-card.active { width: 320px !important; height: 320px !important; z-index: 100 !important; box-shadow: 0 25px 80px rgba(0, 0, 0, 0.6) !important; transition: width 0.2s ease, height 0.2s ease, box-shadow 0.2s ease, z-index 0s; }
     .works-stack .work-stack-card.active .work-card-overlay { display: flex !important; opacity: 1 !important; visibility: visible !important; }
     .works-stack .work-stack-card.active .work-card-title, .works-stack .work-stack-card.active .work-card-tags { opacity: 1 !important; transform: translateY(0) !important; transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1) !important; }
 
@@ -865,7 +864,6 @@ body.info-page .mobile-discuss-btn:hover::after {
     .archive-track { animation: none !important; }
     .strip-left .archive-track { animation: none !important; }
     .archive-strip { overflow: hidden !important; touch-action: pan-y !important; }
-    .archive-strip .archive-card { width: 180px !important; }
 
     .archive-card { position: relative; overflow: hidden; transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1); }
     .archive-card-img { width: 100%; height: 100%; object-fit: cover; display: block; filter: blur(0) brightness(1); transform: scale(1); will-change: filter, transform; transition: filter 0.4s cubic-bezier(0.16, 1, 0.3, 1), transform 0.4s cubic-bezier(0.16, 1, 0.3, 1); }
@@ -2138,7 +2136,7 @@ body.shop-page { background-color: transparent !important; }
 }
 
 /* ========================================
-   ADAPTIVE HEIGHT: на XR = эталон, ниже = всё уменьшается
+   ADAPTIVE HEIGHT: scales down from XR baseline
    ======================================== */
 @media (max-width: 812px) {
 
@@ -2173,18 +2171,6 @@ body.shop-page { background-color: transparent !important; }
         padding: clamp(8px, 1.3dvh, 12px) clamp(14px, 2.2dvh, 20px) !important;
         margin-top: clamp(10px, 2.2dvh, 16px) !important;
     }
-
-    body.archive-page .archive-strip .archive-card {
-        width: clamp(95px, 20dvh, 180px) !important;
-    }
-    body.archive-page .archive-card-title,
-    body.archive-page .archive-strip .archive-card-title {
-        font-size: clamp(0.45rem, 1.25dvh, 0.7rem) !important;
-    }
-    body.archive-page .archive-card-tags,
-    body.archive-page .archive-strip .archive-card-tags {
-        font-size: clamp(0.42rem, 1.25dvh, 0.7rem) !important;
-    }
 }
 
 /* ========================================
@@ -2205,13 +2191,6 @@ body.shop-page { background-color: transparent !important; }
     box-sizing: border-box !important;
 }
 
-/* OVERLAY PADDING — EDGE */
-.work-card-overlay, .archive-card-overlay,
-.work-stack-card .work-card-overlay,
-.archive-strip .archive-card-overlay {
-    padding: 6px 8px !important;
-}
-
 /* OVERLAY PADDING — ZERO */
 .work-card-overlay,
 .archive-card-overlay,
@@ -2224,26 +2203,6 @@ body.shop-page { background-color: transparent !important; }
 @media (max-width: 768px) {
     .works-stack-container {
         touch-action: pan-x !important;
-    }
-}
-
-/* ARROW + TITLE SIZE — MOBILE */
-@media (max-width: 768px) {
-    .archive-arrow,
-    .archive-strip .archive-arrow,
-    .work-card .archive-arrow,
-    .work-stack-card .archive-arrow {
-        width: 22px !important;
-        height: 22px !important;
-        bottom: 0 !important;
-        right: 0 !important;
-        background-size: 12px !important;
-    }
-
-    .work-card-title, .work-stack-card .work-card-title,
-    .archive-card-title, .archive-strip .archive-card-title {
-        font-size: 0.82rem !important;
-        padding: 5px 12px !important;
     }
 }
 
@@ -2278,83 +2237,7 @@ body.shop-page { background-color: transparent !important; }
     }
 }
 
-/* ARROW + SINGLE ACTIVE BADGE */
-@media (max-width: 768px) {
-    .archive-arrow,
-    .archive-strip .archive-arrow {
-        width: 22px !important;
-        height: 22px !important;
-        bottom: 0 !important;
-        right: 0 !important;
-        background-size: 12px !important;
-    }
-
-    .archive-card.active ~ .archive-card.active .archive-card-title,
-    .archive-card.active ~ .archive-card.active .archive-card-tags,
-    .archive-strip .archive-card.active ~ .archive-card.active .archive-card-title,
-    .archive-strip .archive-card.active ~ .archive-card.active .archive-card-tags {
-        opacity: 0 !important;
-        transform: translateY(10px) !important;
-    }
-}
-
-/* ARROW — ACTIVE ONLY */
-@media (max-width: 768px) {
-    .archive-card .archive-arrow,
-    .archive-strip .archive-card .archive-arrow {
-        width: 22px !important;
-        height: 22px !important;
-        background-size: 12px !important;
-        bottom: 0 !important;
-        right: 0 !important;
-        opacity: 0 !important;
-        transform: none !important;
-        transition: opacity 0.3s ease !important;
-    }
-    .archive-card.active .archive-arrow,
-    .archive-strip .archive-card.active .archive-arrow {
-        opacity: 1 !important;
-    }
-}
-
-/* ARROW SIZE — V2 */
-@media (max-width: 768px) {
-    .archive-card .archive-arrow,
-    .archive-strip .archive-card .archive-arrow {
-        width: 24px !important;
-        height: 24px !important;
-        background-size: 13px !important;
-        bottom: 0 !important;
-        right: 0 !important;
-        opacity: 0 !important;
-        transform: none !important;
-        transition: opacity 0.3s ease !important;
-    }
-    .archive-card.active .archive-arrow,
-    .archive-strip .archive-card.active .archive-arrow {
-        opacity: 1 !important;
-    }
-}
-
-/* ARROW SIZE — FINAL */
-@media (max-width: 768px) {
-    .archive-card .archive-arrow,
-    .archive-strip .archive-card .archive-arrow {
-        width: 20px !important;
-        height: 20px !important;
-        background-size: 11px !important;
-        bottom: 0 !important;
-        right: 0 !important;
-        opacity: 0 !important;
-        transform: none !important;
-        transition: opacity 0.3s ease !important;
-    }
-    .archive-card.active .archive-arrow,
-    .archive-strip .archive-card.active .archive-arrow {
-        opacity: 1 !important;
-    }
-}
-
+/* WORKS STACK — ACTIVE ONLY (mobile) */
 @media (max-width: 768px) {
     .work-stack-card .work-card-title,
     .work-stack-card .work-card-tags {
@@ -2368,32 +2251,8 @@ body.shop-page { background-color: transparent !important; }
     }
 }
 
-
-
-@media (max-width: 768px) {
-    .archive-arrow,
-    .archive-strip .archive-arrow,
-    .work-card .archive-arrow,
-    .work-stack-card .archive-arrow {
-        width: 1.6em !important;
-        height: 1.6em !important;
-        background-size: 0.9em !important;
-        bottom: 0 !important;
-        right: 0 !important;
-        opacity: 0 !important;
-        transform: none !important;
-        transition: opacity 0.3s ease !important;
-    }
-    .archive-card.active .archive-arrow,
-    .archive-strip .archive-card.active .archive-arrow,
-    .work-stack-card.active .archive-arrow {
-        opacity: 1 !important;
-    }
-    
-}
-
 /* ========================================
-   ARCHIVE MOBILE: фикс + размер от высоты экрана
+   ARCHIVE MOBILE: fixed + scales from viewport height
    ======================================== */
 @media (max-width: 812px) {
     body.archive-page {
@@ -2417,29 +2276,21 @@ body.shop-page { background-color: transparent !important; }
         gap: 8px !important;
     }
     body.archive-page .archive-strip .archive-card {
-        width: clamp(90px, 14dvh, 150px) !important;
-        aspect-ratio: 1 / 1 !important;
+        width: clamp(90px, 20dvh, 180px) !important;
     }
     body.archive-page .archive-card-title,
     body.archive-page .archive-strip .archive-card-title {
-        font-size: clamp(0.45rem, 1.1dvh, 0.6rem) !important;
-        padding: 2px 6px !important;
+        font-size: clamp(0.48rem, 1.5dvh, 0.72rem) !important;
     }
     body.archive-page .archive-card-tags,
     body.archive-page .archive-strip .archive-card-tags {
-        font-size: clamp(0.4rem, 1dvh, 0.55rem) !important;
-        padding: 2px 5px !important;
+        font-size: clamp(0.42rem, 1.4dvh, 0.66rem) !important;
     }
     body.archive-page .archive-card .archive-arrow,
     body.archive-page .archive-strip .archive-card .archive-arrow {
-        width: clamp(14px, 1.6dvh, 18px) !important;
-        height: clamp(14px, 1.6dvh, 18px) !important;
-        background-size: clamp(8px, 1dvh, 11px) !important;
-        bottom: 0 !important;
-        right: 0 !important;
-        opacity: 0 !important;
-        transform: none !important;
-        transition: opacity 0.3s ease !important;
+        width: clamp(15px, 2.2dvh, 24px) !important;
+        height: clamp(15px, 2.2dvh, 24px) !important;
+        background-size: clamp(9px, 1.4dvh, 14px) !important;
     }
     body.archive-page .archive-card.active .archive-arrow,
     body.archive-page .archive-strip .archive-card.active .archive-arrow {
@@ -2465,5 +2316,11 @@ a:focus-visible,
         animation-duration: 0.01ms !important;
         animation-iteration-count: 1 !important;
         transition-duration: 0.01ms !important;
+    }
+}
+
+@media (max-width: 812px) {
+    .archive-strip .archive-card {
+        width: clamp(90px, 20dvh, 180px) !important;
     }
 }
