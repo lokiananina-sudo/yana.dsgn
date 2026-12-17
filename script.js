@@ -341,8 +341,8 @@ if (window.matchMedia('(pointer: fine)').matches) {
     const stack = document.getElementById('worksStack');
     if (!stack) return;
 
-let current = 0, target = 0;
-const SMOOTH = 0.25;
+    let current = 0, target = 0;
+    const SMOOTH = 0.15;
     let activeIndex = -1;
 
     let isDragging = false;
@@ -386,20 +386,22 @@ const SMOOTH = 0.25;
             }
         }
 
-        if (closestIndex !== activeIndex) {
-            cards.forEach(c => c.classList.remove('active'));
-            cards[closestIndex].classList.add('active');
-            activeIndex = closestIndex;
-        }
+if (closestIndex !== activeIndex || !cards[closestIndex].classList.contains('active')) {
+    cards.forEach(c => c.classList.remove('active'));
+    cards[closestIndex].classList.add('active');
+    activeIndex = closestIndex;
+}
     }
 
+    // Wheel
     window.addEventListener('wheel', (e) => {
         let delta = e.deltaY;
         if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) delta = e.deltaX;
         if (e.deltaMode === 0 && Math.abs(delta) < 50) delta *= 2.5;
-target = clamp(target - delta * 3.0);
+        target = clamp(target - delta * 2.0);
     }, { passive: true });
 
+    // Mouse drag
     stack.addEventListener('mousedown', (e) => {
         isDragging = true;
         hasDragged = false;
@@ -429,19 +431,30 @@ target = clamp(target - delta * 3.0);
         }
     }, true);
 
+    // Touch drag
     let lastX = null;
-    stack.addEventListener('touchstart', (e) => { lastX = e.touches[0].clientX; }, { passive: true });
+    stack.addEventListener('touchstart', (e) => { 
+        lastX = e.touches[0].clientX; 
+        stack.classList.add('is-dragging');
+    }, { passive: true });
+    
     stack.addEventListener('touchmove', (e) => {
         if (lastX === null) return;
         const dx = e.touches[0].clientX - lastX;
-target = clamp(target + dx * 3.0);
+        target = clamp(target + dx * 2.0);
         lastX = e.touches[0].clientX;
     }, { passive: true });
-    stack.addEventListener('touchend', () => { lastX = null; }, { passive: true });
+    
+    stack.addEventListener('touchend', () => { 
+        lastX = null; 
+        stack.classList.remove('is-dragging');
+    }, { passive: true });
 
     stack.style.cursor = 'grab';
     stack.style.userSelect = 'none';
 
+
+    // Animation loop
     (function animate() {
         current += (target - current) * SMOOTH;
         stack.style.transform = `translateX(${current}px)`;

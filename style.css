@@ -1014,8 +1014,7 @@ body.info-page .mobile-discuss-btn:hover::after {
 @media (hover: none) and (pointer: coarse) {
     .main-header::before { backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
     .background-orb { filter: blur(8px); }
-    .work-stack-card:active .work-card-img { transform: scale(1.02); filter: blur(4px) brightness(0.7); }
-    .work-stack-card:active .work-card-title, .work-stack-card:active .work-card-tags { transform: translateY(0); opacity: 1; }
+    
     .archive-card:not(.active):hover .archive-card-img { filter: blur(0) brightness(1) !important; transform: scale(1) !important; }
     .archive-card:not(.active):hover .archive-card-title, .archive-card:not(.active):hover .archive-card-tags { transform: translateY(10px) !important; opacity: 0 !important; }
     .archive-card:not(.active):hover .archive-arrow { opacity: 0 !important; }
@@ -2345,4 +2344,41 @@ body.shop-page { background-color: transparent !important; }
     .archive-strip .archive-card.active .archive-arrow {
         opacity: 1 !important;
     }
+}
+
+@media (max-width: 768px) {
+    .work-stack-card .work-card-title,
+    .work-stack-card .work-card-tags {
+        opacity: 0 !important;
+        transform: translateY(10px) !important;
+    }
+    .works-stack .work-stack-card.active .work-card-title,
+    .works-stack .work-stack-card.active .work-card-tags {
+        opacity: 1 !important;
+        transform: translateY(0) !important;
+    }
+}
+
+
+
+@media (max-width: 768px) {
+    .archive-arrow,
+    .archive-strip .archive-arrow,
+    .work-card .archive-arrow,
+    .work-stack-card .archive-arrow {
+        width: 1.6em !important;
+        height: 1.6em !important;
+        background-size: 0.9em !important;
+        bottom: 0 !important;
+        right: 0 !important;
+        opacity: 0 !important;
+        transform: none !important;
+        transition: opacity 0.3s ease !important;
+    }
+    .archive-card.active .archive-arrow,
+    .archive-strip .archive-card.active .archive-arrow,
+    .work-stack-card.active .archive-arrow {
+        opacity: 1 !important;
+    }
+    
 }
