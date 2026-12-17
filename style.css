@@ -2468,3 +2468,48 @@ body.shop-page { background-color: transparent !important; }
         background-size: clamp(8px, 1.1dvh, 12px) !important;
     }
 }
+/* ========================================
+   ARCHIVE MOBILE: влезает по ширине и высоте
+   ======================================== */
+@media (max-width: 812px) {
+    body.archive-page {
+        height: 100dvh !important;
+        overflow: hidden !important;
+    }
+    body.archive-page .archive-page-container {
+        position: fixed !important;
+        top: 0 !important;
+        left: 0 !important;
+        width: 100% !important;
+        height: 100dvh !important;
+        padding: 160px 20px 80px !important;
+        overflow: hidden !important;
+        display: flex !important;
+        flex-direction: column !important;
+        justify-content: center !important;
+        gap: 8px !important;
+    }
+    body.archive-page .archive-strips {
+        gap: 8px !important;
+    }
+    body.archive-page .archive-strip .archive-card {
+        width: 110px !important;
+        aspect-ratio: 1 / 1 !important;
+    }
+    body.archive-page .archive-card-title,
+    body.archive-page .archive-strip .archive-card-title {
+        font-size: 0.5rem !important;
+        padding: 2px 6px !important;
+    }
+    body.archive-page .archive-card-tags,
+    body.archive-page .archive-strip .archive-card-tags {
+        font-size: 0.45rem !important;
+        padding: 2px 5px !important;
+    }
+    body.archive-page .archive-card .archive-arrow,
+    body.archive-page .archive-strip .archive-card .archive-arrow {
+        width: 14px !important;
+        height: 14px !important;
+        background-size: 8px !important;
+    }
+}
