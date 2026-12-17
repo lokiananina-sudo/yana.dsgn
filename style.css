@@ -2427,3 +2427,44 @@ body.shop-page { background-color: transparent !important; }
         opacity: 1 !important;
     }
 }
+/* ========================================
+   ARCHIVE MOBILE:
+   ======================================== */
+@media (max-width: 812px) {
+    body.archive-page .archive-page-container {
+        height: 52dvh !important;
+        min-height: 280px !important;
+        max-height: 480px !important;
+        overflow: hidden !important;
+        padding: 0 !important;
+        display: flex !important;
+        flex-direction: column !important;
+        justify-content: center !important;
+        gap: clamp(6px, 1.2dvh, 14px) !important;
+        margin-top: 140px !important;
+        margin-bottom: 180px !important;
+    }
+    body.archive-page .archive-strips {
+        gap: clamp(6px, 1.2dvh, 14px) !important;
+    }
+    body.archive-page .archive-strip .archive-card {
+        width: clamp(95px, 14dvh, 150px) !important;
+        aspect-ratio: 1 / 1 !important;
+    }
+    body.archive-page .archive-card-title,
+    body.archive-page .archive-strip .archive-card-title {
+        font-size: clamp(0.42rem, 1.1dvh, 0.6rem) !important;
+        padding: clamp(2px, 0.4dvh, 4px) clamp(6px, 1dvh, 10px) !important;
+    }
+    body.archive-page .archive-card-tags,
+    body.archive-page .archive-strip .archive-card-tags {
+        font-size: clamp(0.4rem, 1dvh, 0.55rem) !important;
+        padding: clamp(2px, 0.35dvh, 3px) clamp(5px, 0.8dvh, 7px) !important;
+    }
+    body.archive-page .archive-card .archive-arrow,
+    body.archive-page .archive-strip .archive-card .archive-arrow {
+        width: clamp(14px, 1.8dvh, 20px) !important;
+        height: clamp(14px, 1.8dvh, 20px) !important;
+        background-size: clamp(8px, 1.1dvh, 12px) !important;
+    }
+}
