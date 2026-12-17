@@ -2393,42 +2393,61 @@ body.shop-page { background-color: transparent !important; }
 }
 
 /* ========================================
-   ARCHIVE MOBILE: фикс ленты + стрелка = плашка тега
+   ARCHIVE MOBILE: фикс + размер от высоты экрана
    ======================================== */
 @media (max-width: 812px) {
+    body.archive-page {
+        height: 100dvh !important;
+        overflow: hidden !important;
+    }
+    body.archive-page .archive-page-container {
+        position: fixed !important;
+        top: 0 !important;
+        left: 0 !important;
+        width: 100% !important;
+        height: 100dvh !important;
+        padding: 140px 10px 100px !important;
+        overflow: hidden !important;
+        display: flex !important;
+        flex-direction: column !important;
+        justify-content: center !important;
+        gap: 8px !important;
+    }
+    body.archive-page .archive-strips {
+        gap: 8px !important;
+    }
     body.archive-page .archive-strip .archive-card {
-        width: 170px !important;
+        width: clamp(90px, 14dvh, 150px) !important;
+        aspect-ratio: 1 / 1 !important;
     }
     body.archive-page .archive-card-title,
     body.archive-page .archive-strip .archive-card-title {
-        font-size: 0.62rem !important;
+        font-size: clamp(0.45rem, 1.1dvh, 0.6rem) !important;
+        padding: 2px 6px !important;
     }
     body.archive-page .archive-card-tags,
     body.archive-page .archive-strip .archive-card-tags {
-        font-size: 0.62rem !important;
-        padding: 3px 6px !important;
+        font-size: clamp(0.4rem, 1dvh, 0.55rem) !important;
+        padding: 2px 5px !important;
     }
-}
-
-@media (max-width: 768px) {
-    .archive-card .archive-arrow,
-    .archive-strip .archive-card .archive-arrow {
-        width: 18px !important;
-        height: 18px !important;
-        background-size: 10px !important;
+    body.archive-page .archive-card .archive-arrow,
+    body.archive-page .archive-strip .archive-card .archive-arrow {
+        width: clamp(14px, 1.6dvh, 18px) !important;
+        height: clamp(14px, 1.6dvh, 18px) !important;
+        background-size: clamp(8px, 1dvh, 11px) !important;
         bottom: 0 !important;
         right: 0 !important;
         opacity: 0 !important;
         transform: none !important;
         transition: opacity 0.3s ease !important;
     }
-    .archive-card.active .archive-arrow,
-    .archive-strip .archive-card.active .archive-arrow {
+    body.archive-page .archive-card.active .archive-arrow,
+    body.archive-page .archive-strip .archive-card.active .archive-arrow {
         opacity: 1 !important;
     }
 }
 
-/* Accessible keyboard focus: preserve the existing visual style for pointer users. */
+/* Accessible keyboard focus */
 .form-group input:focus-visible,
 .form-group select:focus-visible,
 .form-group textarea:focus-visible,
@@ -2439,11 +2458,9 @@ a:focus-visible,
     outline-offset: 3px;
 }
 
-/* Respect operating-system reduced-motion preferences. */
+/* Respect reduced-motion */
 @media (prefers-reduced-motion: reduce) {
-    *,
-    *::before,
-    *::after {
+    *, *::before, *::after {
         scroll-behavior: auto !important;
         animation-duration: 0.01ms !important;
         animation-iteration-count: 1 !important;
