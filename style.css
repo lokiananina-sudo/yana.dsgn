@@ -1018,6 +1018,15 @@ body.info-page .mobile-discuss-btn:hover::after {
     .archive-card:not(.active):hover .archive-card-img { filter: blur(0) brightness(1) !important; transform: scale(1) !important; }
     .archive-card:not(.active):hover .archive-card-title, .archive-card:not(.active):hover .archive-card-tags { transform: translateY(10px) !important; opacity: 0 !important; }
     .archive-card:not(.active):hover .archive-arrow { opacity: 0 !important; }
+    .work-stack-card:hover .work-card-img {
+        filter: none !important;
+        transform: none !important;
+    }
+    .work-stack-card:hover .work-card-title,
+    .work-stack-card:hover .work-card-tags {
+        transform: translateY(-200%) !important;
+        opacity: 0 !important;
+    }
 }
 
 /* ========================================
