@@ -342,7 +342,7 @@ if (window.matchMedia('(pointer: fine)').matches) {
     if (!stack) return;
 
 let current = 0, target = 0;
-const SMOOTH = 0.08;
+const SMOOTH = 0.25;
     let activeIndex = -1;
 
     let isDragging = false;
@@ -397,7 +397,7 @@ const SMOOTH = 0.08;
         let delta = e.deltaY;
         if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) delta = e.deltaX;
         if (e.deltaMode === 0 && Math.abs(delta) < 50) delta *= 2.5;
-target = clamp(target - delta * 2.0);
+target = clamp(target - delta * 3.0);
     }, { passive: true });
 
     stack.addEventListener('mousedown', (e) => {
@@ -434,7 +434,7 @@ target = clamp(target - delta * 2.0);
     stack.addEventListener('touchmove', (e) => {
         if (lastX === null) return;
         const dx = e.touches[0].clientX - lastX;
-target = clamp(target + dx * 2.0);
+target = clamp(target + dx * 3.0);
         lastX = e.touches[0].clientX;
     }, { passive: true });
     stack.addEventListener('touchend', () => { lastX = null; }, { passive: true });
